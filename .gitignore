@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+output/news_page.html
+output/research.txt
+snapshot/
+.DS_Store
+.env.*
+!.env.example
+keys.txt
+*.pem
+*.key
