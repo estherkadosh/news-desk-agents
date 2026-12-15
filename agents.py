@@ -1,7 +1,8 @@
 """Four newsroom agents."""
 
-from crewai import Agent, LLM
-from tools import top_headlines, search_news
+from crewai import LLM, Agent
+
+from tools import search_news, top_headlines
 
 
 def make_llm():

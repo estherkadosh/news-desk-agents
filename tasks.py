@@ -1,8 +1,9 @@
 """Newsroom tasks and structured editorial review."""
 
 from datetime import datetime
-from pydantic import BaseModel
+
 from crewai import Task
+from pydantic import BaseModel
 
 TODAY = datetime.now().strftime("%d/%m/%Y")
 
@@ -60,7 +61,8 @@ def edit_task(agent, research, article):
     )
 
 
-def publish_task(agent, research, article):
+def publish_task(agent, research, article, problems=()):
+    fix = "\n\nYour previous page was rejected. Fix: " + "; ".join(problems) if problems else ""
     return Task(
         description=(
             f"Today is {TODAY}. Research (including top headline links):\n{research}\n\n"
@@ -68,7 +70,8 @@ def publish_task(agent, research, article):
             "in Hebrew, with <!DOCTYPE html>, <html lang=\"he\" dir=\"rtl\">, "
             "<meta charset=\"utf-8\">, a dated header, six top headlines "
             "linked to their original URLs, and the final article. Use inline CSS "
-            "only, no JavaScript. Never invent missing links or facts."
+            "only, no JavaScript, no images. Use only links that appear in the research, "
+            f"copied exactly. Never invent missing links or facts.{fix}"
         ),
         expected_output="Only raw HTML starting with <!DOCTYPE html>, without Markdown fences.",
         agent=agent,

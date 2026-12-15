@@ -2,7 +2,8 @@
 
 import streamlit as st
 import streamlit.components.v1 as components
-from main import NewsFlow, OUTPUT_FILE
+
+from main import OUTPUT_FILE, NewsFlow
 
 st.set_page_config(page_title="News Desk", layout="wide")
 st.title("News Desk")
