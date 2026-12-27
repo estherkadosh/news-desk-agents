@@ -1,5 +1,7 @@
 # News Desk: a four-agent newsroom with an editor revision loop
 
+[![ci](https://github.com/estherkadosh/news-desk-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/estherkadosh/news-desk-agents/actions/workflows/ci.yml)
+
 Four CrewAI agents research today's news, write a Hebrew article, review it, and
 publish a single right-to-left HTML page. The editor can correct the draft or
 send it back to the writer, for up to two rounds.
