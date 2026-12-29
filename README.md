@@ -86,11 +86,39 @@ and cost of each run, never the article text. On 2026-12-29, with `gpt-6-luna` a
   without them all twelve pages would have looked approved.
 - The script turns off CrewAI's automatic flow memory, which this flow never uses (`_skip_auto_memory`).
 
+## When to stop the loop
+
+`stopping_rule.py` asks how many rounds the review loop deserves. A round passes with chance p, the same in every
+round. With nothing known about the writer and editor in advance, every p from 0 to 1 is equally likely, and each
+rejection is evidence about p (Laplace's rule of succession):
+
+- After R rejections the next round passes with chance 1 / (R + 2): 1 in 2 before the first round, 1 in 4 after two rejections.
+- With c per round and h for handing the draft to a person, a limit L costs C(L) = c·(1 + 1/2 + … + 1/L) + h / (L + 1).
+- One more round pays while h / (L + 2) > c, so the best limit is L* = ⌈h/c⌉ − 2, never below 0. Ties go to the shorter limit.
+- With s passes and f failures from earlier loops: P = (s + 1) / (s + f + 2 + R) and L* = ⌈(s + 1)·h/c⌉ − s − f − 2.
+
+| Limit | Expected rounds | Reach the limit | Cost, person = 4 rounds | Cost, person = 10 rounds |
+|---:|---:|---:|---:|---:|
+| 1 | 1.00 | 50% | 3.00 | 6.00 |
+| 2 | 1.50 | 33% | **2.83** | 4.83 |
+| 3 | 1.83 | 25% | 2.83 | 4.33 |
+| 5 | 2.28 | 17% | 2.95 | 3.95 |
+| 8 | 2.72 | 11% | 3.16 | **3.83** |
+| 10 | 2.93 | 9% | 3.29 | 3.84 |
+
+Without a limit the expected number of rounds has no ceiling: the harmonic sum keeps growing. With h = 4, a history of
+three passes and one failure moves the best limit from 2 to 10; one pass and three failures leave it at 2.
+The rule assumes that the chance does not change between rounds. A writer that learns from the notes would deserve more rounds.
+
+`python stopping_rule.py` writes `output/stopping_rule.json`. `tests/test_stopping_rule.py` checks the closed forms
+against exact integration, every possible ending of the loop, a search over limits and a seeded simulation.
+
 ## Files
 
 | File | Role |
 |---|---|
 | `batch_runs.py` | Runs the desk several times and counts exits, tokens and cost. |
+| `stopping_rule.py` | The best round limit from the price of a person, with exact checks. |
 | `main.py` | The flow: research, write, review loop, publish. |
 | `agents.py` | The four agent definitions and their LLM settings. |
 | `tasks.py` | The four task prompts and the `Review` schema. |
