@@ -4,6 +4,7 @@ __pycache__/
 venv/
 .env
 output/news_page.html
+output/run.json
 output/research.txt
 snapshot/
 .DS_Store
@@ -12,3 +13,5 @@ snapshot/
 keys.txt
 *.pem
 *.key
+.pytest_cache/
+.ruff_cache/

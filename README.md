@@ -1,5 +1,7 @@
 # News Desk: a four-agent newsroom with an editor revision loop
 
+[![ci](https://github.com/estherkadosh/news-desk-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/estherkadosh/news-desk-agents/actions/workflows/ci.yml)
+
 Four CrewAI agents research today's news, write a Hebrew article, review it, and
 publish a single right-to-left HTML page. The editor can correct the draft or
 send it back to the writer, for up to two rounds.
@@ -15,10 +17,22 @@ invented facts. The interesting part of this project is the control structure
 around the model: a researcher that may only use tool output, a writer that may
 only use the research notes, an editor that checks every claim against those
 notes and returns a structured verdict, and a publisher that assembles the page.
-The loop stops on approval or on the round limit, and the run says which
-happened.
+The loop stops on approval or on the round limit, and both the page and
+`output/run.json` say which happened.
 
 ## Pipeline
+
+```mermaid
+flowchart LR
+  R[Researcher: RSS tools only] --> W[Writer: notes only] --> E{Editor}
+  E -->|approved| P[Publisher]
+  E -->|not approved, rounds left| W
+  E -->|round limit| P
+  P --> V{Page valid?}
+  V -->|no, once| P
+  V -->|yes| O[Page, stamped with the exit]
+  V -->|still no| X[Error, nothing written]
+```
 
 `main.py` is a CrewAI `Flow` that carries the research notes, the current
 draft, the editor's notes and the round number in `self.state`:
@@ -38,10 +52,19 @@ draft, the editor's notes and the round number in `self.state`:
    the flow treats the draft as unapproved rather than crashing.
 4. **Route** — approved: publish. Not approved and rounds remain: back to the
    writer with the notes. Round limit (`MAX_ROUNDS = 2`) reached: publish the
-   last version.
-5. **Publish** — one complete RTL Hebrew HTML document (`<html lang="he"
-   dir="rtl">`, inline CSS, no JavaScript) with a dated header, six linked
-   headlines and the final article, written to `output/news_page.html`.
+   last version, marked as not approved. The rule is one function, `next_step()`.
+5. **Publish**: one complete RTL Hebrew HTML document with six linked headlines
+   and the final article. `page.py` takes exactly one document out of the reply
+   and rejects it if the language or direction is wrong, a tag or an event handler
+   is not allowed, or a link is not in the research notes. The publisher gets one
+   more try with the list of problems. The footer says how the run ended.
+
+## A real run
+
+2026-12-16, `gpt-6-luna`: the editor rejected both drafts, so the run ended at the
+round limit. The page was published with the footer "Published at the round limit
+(2) WITHOUT editor approval". The first version of this code returned "approved"
+in that case too. That is one run, not a measurement of how often it happens.
 
 ## Files
 
@@ -50,11 +73,12 @@ draft, the editor's notes and the round number in `self.state`:
 | `main.py` | The flow: research, write, review loop, publish. |
 | `agents.py` | The four agent definitions and their LLM settings. |
 | `tasks.py` | The four task prompts and the `Review` schema. |
+| `page.py` | Extracts and validates the page, adds the footer. |
 | `tools.py` | Google News RSS: top headlines and a 24-hour keyword search. |
 | `app.py` | Optional Streamlit interface that runs the flow and previews the page. |
 | `CLAUDE.md` | The build rules the code was written against. |
 | `SETUP_HE.md` | The Hebrew run guide handed to students, environment and all. |
-| `output/news_page.html` | Generated page (not committed). |
+| `output/` | Generated page and run record (not committed). |
 
 ## Run
 
@@ -63,18 +87,23 @@ pip install -r requirements.txt
 cp .env.example .env          # add OPENAI_API_KEY
 
 python tools.py               # check the RSS connection before spending model calls
-python main.py                # writes output/news_page.html
+python main.py                # writes output/news_page.html and output/run.json
 streamlit run app.py          # the same run, in the browser
 ```
 
 `tools.py` can be run on its own: it prints the current headlines and one
 search, so a broken connection or a changed feed is caught before a run.
 
+Tests need no key: `pip install -r requirements-dev.txt`, `pytest`.
+
 ## Design notes
 
 - **Structured review, not prose.** `output_pydantic=Review` means the routing
   decision reads a boolean and a string, not a sentence that has to be parsed
   out of a paragraph.
+- **Routing is tested without a model.** `tests/test_flow.py` runs the real flow
+  with fake agents through every exit: approved, revised, round limit, unreadable
+  review, invalid page.
 - **A bounded loop.** `MAX_ROUNDS` caps the writer/editor exchange, so a
   disagreement between two models cannot run up the bill. The state also records
   which exit was taken, so "published after two rounds" is visible in the output.
@@ -92,9 +121,8 @@ search, so a broken connection or a changed feed is caught before a run.
   change, and the tool reports `NO RESULTS` rather than retrying.
 - The editor's approval is a model judgment, not fact checking. A wrong claim
   that also appears in the research notes will pass.
-- The publisher's output is sliced from the first `<` to the last `>` in the
-  model's reply. It works, but a reply with stray angle brackets before the
-  document would corrupt the page; a marker or a parse step would be sturdier.
+- The page check proves that links come from the research notes. It does not
+  prove that the article is true.
 - One run costs roughly a dozen model calls across four agents, and the run is
   not reproducible: the story changes with the day's news.
 - Publishing writes a local HTML file only; there is no deployment step.

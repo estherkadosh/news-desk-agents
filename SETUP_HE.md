@@ -6,7 +6,7 @@
 
 | קובץ | תפקיד |
 |---|---|
-| `agents_requirements.txt` | ספריות Python הדרושות לפרויקט. |
+| `requirements.txt` | ספריות Python הדרושות לפרויקט. |
 | `.env` | מפתח OpenAI (נוצר מקומית, לא מעלים ל-GitHub). |
 | `.env.example` | תבנית לקובץ `.env`. |
 | `.gitignore` | מניעת העלאת סודות וקבצים זמניים. |
@@ -35,7 +35,7 @@ python --version
 **2. התקנת הספריות (פעם אחת)**
 
 ```powershell
-pip install -r agents_requirements.txt
+pip install -r requirements.txt
 ```
 
 **3. הגדרת מפתח API (פעם אחת)**
