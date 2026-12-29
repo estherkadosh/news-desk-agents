@@ -1,0 +1,270 @@
+{
+ "date": "2026-12-29",
+ "price": {
+  "model": "gpt-6-luna",
+  "input": 0.1,
+  "output": 0.5,
+  "unit": "USD per million tokens"
+ },
+ "max_rounds": 2,
+ "summary": {
+  "runs": 12,
+  "failed": 0,
+  "exits": {
+   "approved": 0,
+   "round_limit": 12
+  },
+  "approved_in_round_1": 0,
+  "approved_in_round_2": 0,
+  "unreadable_reviews": 0,
+  "mean_rounds": 2.0,
+  "tokens": {
+   "prompt": 284467,
+   "completion": 73463
+  },
+  "usd": 0.0652
+ },
+ "runs": [
+  {
+   "exit": "round_limit",
+   "rounds": 2,
+   "reviews": [
+    {
+     "round": 1,
+     "approved": false
+    },
+    {
+     "round": 2,
+     "approved": false
+    }
+   ],
+   "unreadable": false,
+   "seconds": 60,
+   "prompt_tokens": 23621,
+   "completion_tokens": 7021,
+   "usd": 0.00587,
+   "run": 1
+  },
+  {
+   "exit": "round_limit",
+   "rounds": 2,
+   "reviews": [
+    {
+     "round": 1,
+     "approved": false
+    },
+    {
+     "round": 2,
+     "approved": false
+    }
+   ],
+   "unreadable": false,
+   "seconds": 53,
+   "prompt_tokens": 23473,
+   "completion_tokens": 5992,
+   "usd": 0.00534,
+   "run": 2
+  },
+  {
+   "exit": "round_limit",
+   "rounds": 2,
+   "reviews": [
+    {
+     "round": 1,
+     "approved": false
+    },
+    {
+     "round": 2,
+     "approved": false
+    }
+   ],
+   "unreadable": false,
+   "seconds": 57,
+   "prompt_tokens": 25441,
+   "completion_tokens": 6136,
+   "usd": 0.00561,
+   "run": 3
+  },
+  {
+   "exit": "round_limit",
+   "rounds": 2,
+   "reviews": [
+    {
+     "round": 1,
+     "approved": false
+    },
+    {
+     "round": 2,
+     "approved": false
+    }
+   ],
+   "unreadable": false,
+   "seconds": 56,
+   "prompt_tokens": 25409,
+   "completion_tokens": 6137,
+   "usd": 0.00561,
+   "run": 4
+  },
+  {
+   "exit": "round_limit",
+   "rounds": 2,
+   "reviews": [
+    {
+     "round": 1,
+     "approved": false
+    },
+    {
+     "round": 2,
+     "approved": false
+    }
+   ],
+   "unreadable": false,
+   "seconds": 57,
+   "prompt_tokens": 25505,
+   "completion_tokens": 6252,
+   "usd": 0.00568,
+   "run": 5
+  },
+  {
+   "exit": "round_limit",
+   "rounds": 2,
+   "reviews": [
+    {
+     "round": 1,
+     "approved": false
+    },
+    {
+     "round": 2,
+     "approved": false
+    }
+   ],
+   "unreadable": false,
+   "seconds": 38,
+   "prompt_tokens": 15499,
+   "completion_tokens": 4002,
+   "usd": 0.00355,
+   "run": 6
+  },
+  {
+   "exit": "round_limit",
+   "rounds": 2,
+   "reviews": [
+    {
+     "round": 1,
+     "approved": false
+    },
+    {
+     "round": 2,
+     "approved": false
+    }
+   ],
+   "unreadable": false,
+   "seconds": 42,
+   "prompt_tokens": 21120,
+   "completion_tokens": 5407,
+   "usd": 0.00482,
+   "run": 7
+  },
+  {
+   "exit": "round_limit",
+   "rounds": 2,
+   "reviews": [
+    {
+     "round": 1,
+     "approved": false
+    },
+    {
+     "round": 2,
+     "approved": false
+    }
+   ],
+   "unreadable": false,
+   "seconds": 43,
+   "prompt_tokens": 20994,
+   "completion_tokens": 5245,
+   "usd": 0.00472,
+   "run": 8
+  },
+  {
+   "exit": "round_limit",
+   "rounds": 2,
+   "reviews": [
+    {
+     "round": 1,
+     "approved": false
+    },
+    {
+     "round": 2,
+     "approved": false
+    }
+   ],
+   "unreadable": false,
+   "seconds": 43,
+   "prompt_tokens": 20986,
+   "completion_tokens": 5318,
+   "usd": 0.00476,
+   "run": 9
+  },
+  {
+   "exit": "round_limit",
+   "rounds": 2,
+   "reviews": [
+    {
+     "round": 1,
+     "approved": false
+    },
+    {
+     "round": 2,
+     "approved": false
+    }
+   ],
+   "unreadable": false,
+   "seconds": 52,
+   "prompt_tokens": 23375,
+   "completion_tokens": 5397,
+   "usd": 0.00504,
+   "run": 10
+  },
+  {
+   "exit": "round_limit",
+   "rounds": 2,
+   "reviews": [
+    {
+     "round": 1,
+     "approved": false
+    },
+    {
+     "round": 2,
+     "approved": false
+    }
+   ],
+   "unreadable": false,
+   "seconds": 53,
+   "prompt_tokens": 25634,
+   "completion_tokens": 6021,
+   "usd": 0.00557,
+   "run": 11
+  },
+  {
+   "exit": "round_limit",
+   "rounds": 2,
+   "reviews": [
+    {
+     "round": 1,
+     "approved": false
+    },
+    {
+     "round": 2,
+     "approved": false
+    }
+   ],
+   "unreadable": false,
+   "seconds": 76,
+   "prompt_tokens": 33410,
+   "completion_tokens": 10535,
+   "usd": 0.00861,
+   "run": 12
+  }
+ ],
+ "note": "Same-day runs pick from the same headlines, so they are not independent samples of news."
+}

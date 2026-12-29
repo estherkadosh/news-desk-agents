@@ -66,10 +66,31 @@ round limit. The page was published with the footer "Published at the round limi
 (2) WITHOUT editor approval". The first version of this code returned "approved"
 in that case too. That is one run, not a measurement of how often it happens.
 
+## Twelve real runs
+
+`python batch_runs.py 12` runs the whole desk again and again and writes `output/exits.json`: the exit, rounds, tokens
+and cost of each run, never the article text. On 2026-12-29, with `gpt-6-luna` and live feeds:
+
+| Exit | Runs |
+|---|---:|
+| Approved in round 1 | 0 |
+| Approved in round 2 | 0 |
+| Round limit, published as not approved | 12 |
+
+- All 12 runs stopped at the round limit (95% Wilson interval 76% to 100%). The editor approved none of the
+  24 drafts it read (interval 0% to 14%). No verdict was unreadable and no run failed.
+- The batch used 284,467 prompt and 73,463 completion tokens: 0.065 USD in all,
+  about 0.005 USD a run at 0.10 / 0.50 USD per million tokens.
+- Same-day runs pick from the same headlines, so they are not independent samples of news.
+- What it means: with this editor prompt, the second round never earns its cost. The page labels make that visible;
+  without them all twelve pages would have looked approved.
+- The script turns off CrewAI's automatic flow memory, which this flow never uses (`_skip_auto_memory`).
+
 ## Files
 
 | File | Role |
 |---|---|
+| `batch_runs.py` | Runs the desk several times and counts exits, tokens and cost. |
 | `main.py` | The flow: research, write, review loop, publish. |
 | `agents.py` | The four agent definitions and their LLM settings. |
 | `tasks.py` | The four task prompts and the `Review` schema. |
